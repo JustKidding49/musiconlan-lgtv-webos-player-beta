@@ -1,6 +1,6 @@
 # Music Assistant TV Player — Manuel utilisateur
 
-Version 0.9.5 · TV LG (testée sur webOS 5.x et 2.x)
+Version 0.9.6 · TV LG (testée sur webOS 5.x et 2.x)
 
 Music Assistant TV Player transforme votre TV LG en lecteur de votre serveur Music Assistant :
 elle joue la musique, affiche la pochette et les paroles, et pilote vos lumières Home Assistant.
@@ -216,7 +216,7 @@ Seuls les lecteurs compatibles entre eux, selon Music Assistant, peuvent être g
 | Touche | Action |
 | --- | --- |
 | Flèches | Se déplacer |
-| OK | Sélectionner |
+| OK | Sélectionner ; sur un champ de texte, ouvrir le clavier |
 | Retour | Revenir en arrière ; depuis le lecteur, revenir à l’onglet puis quitter |
 | Lecture, pause, stop | Commandent la lecture |
 | Retour / avance rapide | Reculer ou avancer de 10 secondes |
