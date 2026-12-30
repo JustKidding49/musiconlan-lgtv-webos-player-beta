@@ -1,6 +1,6 @@
 # Music Assistant TV Player — User manual
 
-Version 0.9.6 · LG TV (tested on webOS 5.x and 2.x)
+Version 0.9.11 · LG TV (tested on webOS 5.x and 2.x)
 
 Music Assistant TV Player turns your LG TV into a player for your Music Assistant server:
 it plays the music, shows the cover and the lyrics, and controls your Home Assistant lights.
@@ -89,6 +89,20 @@ The password is only used to obtain an access token.
 
 Each TV appears in Music Assistant under its own name, in the form `MA-LG-player_[TV name]`.
 
+### Pairing with Music Assistant (optional)
+
+The application connects and plays normally without pairing. Pairing improves neither the sound nor the synchronization: it strengthens security. Without it, the connection is encrypted, but another device on the network could place itself between the TV and the server. With it, the TV and Music Assistant recognize each other through a key that only they know. It is mostly useful if you do not trust every device on your network.
+
+Pairing is done only once per server:
+
+1. On the TV, open **Settings > Help and maintenance**. On the **Music Assistant server** card, choose **Show pairing**.
+2. In Music Assistant, run the setup of this player again and choose pairing (**Pair device**).
+3. Copy the code exactly, in full, when Music Assistant asks for the **pairing token**, then choose **Hide pairing** on the TV.
+
+> **This code, which starts with SP:0, is a secret.** Do not share it, and do not leave it visible in a photo or a screenshot.
+
+If the TV loses its key, Music Assistant refuses to play on this player. Pair it again. To play without pairing, remove the pairing in the player settings in Music Assistant (**Unpair**). If it still does not play, run the setup of the player again in Music Assistant and allow it without pairing. **Reset configuration** does not delete the key.
+
 ### 2.3 Settings
 
 Open the settings with the button at the top right, next to the time.
@@ -101,7 +115,7 @@ Open the settings with the button at the top right, next to the time.
 | **Light Scene** | Lights of each scene (needs Home Assistant connected) |
 | **Accessibility** | Text size, enhanced contrast |
 | **Language and region** | Automatic, French, English, Spanish, German, Italian, Portuguese (Brazil), Russian, Turkish, Indonesian, Vietnamese, Polish, Dutch, Hungarian, Simplified Chinese, Japanese, Korean |
-| **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, diagnostic report, reset |
+| **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), diagnostic report, logs, reset |
 
 The **User manual** button opens an **interactive manual**: topics, a guided tour of the screens and a demonstration of the remote control, in the 16 languages (chosen at the top right). Its **Full manual** button shows this text.
 
@@ -163,7 +177,7 @@ In **Settings > Light Scene**, choose a scene, then tick its lights. Four scenes
 You can have **10 scenes at most**:
 
 - **New scene**: a name (typed or picked from the list), an icon, one to eight of 30 colors, a maximum brightness (5 to 100%), and optionally following the rhythm of the music: the five rhythm settings then appear, specific to that scene. Then tick its lights.
-- **Home Assistant scenes**: adds a scene made in Home Assistant, with its own settings. Only scenes made of lights are accepted, and all their lights must be available.
+- **Home Assistant scenes**: adds a scene made in Home Assistant, with its own settings. Only scenes made of lights, and whose lights Home Assistant lists, are accepted; all their lights must be available. The list only shows the scenes that can be added; turning off “Only scenes that can be added” also shows those already added and those that cannot be.
 - **Change** and **Remove** act on the selected scene. Ambiance cannot be removed; **Restore the original scenes** brings back Party, Cinema and Night.
 
 Before a scene is turned on, the TV remembers the state of each light and restores it when the scene is turned off. The color of a light that was off at the start cannot be restored.

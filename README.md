@@ -17,5 +17,6 @@ Ne publiez jamais de mot de passe, de jeton ni d’adresse de votre réseau.
 
 ## Licence
 
-GNU General Public License, version 3 uniquement (GPL-3.0-only). Voir [LICENSE](LICENSE).
-Le code de l’application est contenu, lisible, dans le paquet `.ipk`.
+Tous droits réservés à partir de la version 0.9.11 : voir [LICENSE](LICENSE). Les versions jusqu’à la 0.9.6 restent sous licence GPL-3.0-only.
+
+Les composants d’autres auteurs gardent leur propre licence : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [APACHE-2.0.txt](APACHE-2.0.txt).

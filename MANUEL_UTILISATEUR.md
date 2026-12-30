@@ -1,6 +1,6 @@
 # Music Assistant TV Player — Manuel utilisateur
 
-Version 0.9.6 · TV LG (testée sur webOS 5.x et 2.x)
+Version 0.9.11 · TV LG (testée sur webOS 5.x et 2.x)
 
 Music Assistant TV Player transforme votre TV LG en lecteur de votre serveur Music Assistant :
 elle joue la musique, affiche la pochette et les paroles, et pilote vos lumières Home Assistant.
@@ -89,6 +89,20 @@ Le mot de passe sert uniquement à obtenir un jeton d’accès.
 
 Chaque TV apparaît dans Music Assistant sous un nom propre, de la forme `MA-LG-player_[nom de la TV]`.
 
+### Appairage avec Music Assistant (facultatif)
+
+L’application se connecte et joue normalement sans appairage. L’appairage n’améliore ni le son ni la synchronisation : il renforce la sécurité. Sans lui, la liaison est chiffrée, mais un autre appareil du réseau pourrait s’interposer entre la TV et le serveur. Avec lui, la TV et Music Assistant se reconnaissent grâce à une clé connue d’eux seuls. Il est surtout utile si vous ne faites pas confiance à tous les appareils de votre réseau.
+
+L’appairage se fait une seule fois par serveur :
+
+1. Sur la TV, ouvrez **Réglages > Aide et maintenance**. Dans la fiche **Serveur Music Assistant**, choisissez **Afficher le code**.
+2. Dans Music Assistant, relancez la configuration de ce lecteur et choisissez l’appairage (**Pair device**).
+3. Recopiez le code exactement, en entier, quand Music Assistant demande le jeton d’appairage (**pairing token**), puis choisissez **Masquer le code** sur la TV.
+
+> **Ce code, qui commence par SP:0, est un secret.** Ne le partagez pas et ne le laissez pas visible sur une photo ou une capture d’écran.
+
+Si la TV perd sa clé, Music Assistant refuse de jouer sur ce lecteur. Refaites alors l’appairage. Pour jouer sans appairage, retirez-le dans les réglages du lecteur dans Music Assistant (**Unpair**). S’il ne joue toujours pas, relancez la configuration du lecteur dans Music Assistant et autorisez-le sans appairage. **Réinitialiser la configuration** ne supprime pas la clé.
+
 ### 2.3 Réglages
 
 Ouvrez les réglages avec le bouton en haut à droite, à côté de l’heure.
@@ -101,7 +115,7 @@ Ouvrez les réglages avec le bouton en haut à droite, à côté de l’heure.
 | **Light Scene** | Lumières de chaque scène (nécessite Home Assistant connecté) |
 | **Accessibilité** | Taille du texte, contraste renforcé |
 | **Langue et région** | Automatique, français, anglais, espagnol, allemand, italien, portugais (Brésil), russe, turc, indonésien, vietnamien, polonais, néerlandais, hongrois, chinois simplifié, japonais, coréen |
-| **Aide et maintenance** | Fiches de la TV, de l’application et des serveurs, recherche de mise à jour, état des services, bouton **Actualiser** dans la fiche du serveur Music Assistant (relance les vérifications sans quitter les réglages), journaux, diagnostic, rapport de diagnostic, réinitialisation |
+| **Aide et maintenance** | Fiches de la TV, de l’application et des serveurs, recherche de mise à jour, état des services, bouton **Actualiser** dans la fiche du serveur Music Assistant (relance les vérifications sans quitter les réglages), rapport de diagnostic, journaux, réinitialisation |
 
 Le bouton **Mode d’emploi** ouvre un **mode d’emploi interactif** : rubriques, visite guidée des écrans et démonstration de la télécommande, dans les 16 langues (la langue se choisit en haut à droite). Son bouton **Manuel complet** affiche le présent texte.
 
@@ -163,7 +177,7 @@ Dans **Réglages > Light Scene**, choisissez une scène puis cochez ses lumière
 Vous pouvez avoir **10 scènes au maximum** :
 
 - **Nouvelle scène** : un nom (saisi ou choisi dans la liste), une icône, une à huit couleurs parmi 30, une luminosité maximale (5 à 100 %), et au choix le suivi du rythme de la musique : les cinq réglages du rythme apparaissent alors, propres à cette scène. Cochez ensuite ses lumières.
-- **Scènes Home Assistant** : ajoute une scène créée dans Home Assistant, avec ses propres réglages. Seules les scènes faites uniquement de lumières sont acceptées, et toutes leurs lumières doivent être disponibles.
+- **Scènes Home Assistant** : ajoute une scène créée dans Home Assistant, avec ses propres réglages. Seules les scènes faites uniquement de lumières, et dont Home Assistant donne la liste, sont acceptées ; toutes leurs lumières doivent être disponibles. La liste ne montre que les scènes qui peuvent être ajoutées ; désactiver « Seulement les scènes à ajouter » montre aussi celles déjà ajoutées et celles qui ne peuvent pas l’être.
 - **Modifier** et **Supprimer** agissent sur la scène sélectionnée. Ambiance ne se supprime pas ; **Rétablir les scènes d’origine** fait revenir Soirée, Cinéma et Nuit.
 
 Avant d’activer une scène, la TV mémorise l’état de chaque lumière et le rétablit à la désactivation. La couleur d’une lumière éteinte au départ ne peut pas être restaurée.
@@ -199,7 +213,7 @@ Si une nouvelle version est disponible, téléchargez son fichier `.ipk` sur vot
 | --- | --- |
 | **File d’attente** | Voir les titres à venir ; lire maintenant, lire ensuite, retirer, enregistrer la file |
 | **Paroles** | Paroles synchronisées quand elles sont disponibles |
-| **Découvrir** | Pour vous, favoris, titres, artistes, albums, playlists et recherche (titres, artistes, albums et playlists, dans la bibliothèque et chez vos fournisseurs de musique ; depuis Favoris, dans vos favoris seulement) . Choisir un titre, un artiste, un album ou une playlist propose : lire maintenant (remplace la file), lire ensuite, ajouter à la file, ou ajouter à une playlist (existante ou nouvelle) |
+| **Bibliothèque** | À découvrir, favoris, titres, artistes, albums, playlists et recherche (titres, artistes, albums et playlists, dans la bibliothèque et chez vos fournisseurs de musique ; depuis Favoris, dans vos favoris seulement) . Choisir un titre, un artiste, un album ou une playlist propose : lire maintenant (remplace la file), lire ensuite, ajouter à la file, ou ajouter à une playlist (existante ou nouvelle) |
 | **Enceintes** | Transférer la lecture ou grouper des lecteurs |
 | **Home Assistant** | Activer ou arrêter une scène lumineuse (grisé si Home Assistant n’est pas connecté) |
 
