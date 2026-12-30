@@ -15,7 +15,7 @@ L’application n’est pas sur le LG Content Store. Elle s’installe avec le *
 
 ### Ce qu’il faut
 
-- Une TV LG sous webOS 5.x, ou sous webOS 2.x (prise en charge nouvelle : la TV choisit seule une version UI allégée, et les écrans de veille y sont moins lourds). WebOS 1.x n’est pas pris en charge.
+- Une TV LG sous webOS 2.x et plus récent (profil du service en fonction de la génération : la TV choisit seule une version UI allégée, et les écrans de veille y sont moins lourds). WebOS 1.x n’est pas pris en charge.
 - Un serveur **Music Assistant** sur le même réseau que la TV.
 - Un ordinateur avec **Node.js** et les outils **webOS CLI** (`ares-*`) de LG.
 - Un compte développeur LG (gratuit).
