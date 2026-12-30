@@ -1,8 +1,8 @@
 # Music Assistant TV Player — versions bêta
 
-Lecteur [Music Assistant](https://www.music-assistant.io/) pour TV LG (webOS 5.x et 2.x).
+Lecteur [Music Assistant](https://www.music-assistant.io/) pour TV LG (webOS 2.x et +).
 
-**Version bêta** : elle peut contenir des défauts. La prise en charge de webOS 2.x est nouvelle ; webOS 3.x et 4.x ne sont pas encore validés.
+**Version bêta** : elle peut contenir des défauts.
 
 - [Télécharger la dernière version](../../releases)
 - [Manuel utilisateur](MANUEL_UTILISATEUR.md) : installation, configuration, utilisation, FAQ
