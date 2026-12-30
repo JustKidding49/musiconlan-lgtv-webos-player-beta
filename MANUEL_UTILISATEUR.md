@@ -87,7 +87,7 @@ Au premier lancement, deux possibilités :
 
 Le mot de passe sert uniquement à obtenir un jeton d’accès.
 
-Chaque TV apparaît dans Music Assistant sous un nom propre, de la forme `MA-LG-player_[nom de la TV]`.
+Chaque TV apparaît dans Music Assistant sous un nom propre, de la forme `MoL-LG-player_[nom de la TV]`.
 
 ### Appairage avec Music Assistant (facultatif)
 
